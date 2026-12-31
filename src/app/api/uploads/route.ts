@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import path from "path";
 import { mkdir, writeFile } from "fs/promises";
+import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import {
@@ -61,6 +62,23 @@ export async function POST(req: NextRequest) {
     }
 
     const filename = `${crypto.randomUUID()}.${detected.ext}`;
+
+    // Use Vercel Blob in production / when BLOB_READ_WRITE_TOKEN is configured
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await put(`rooms/${filename}`, buffer, {
+        access: "public",
+        contentType: detected.mime,
+      });
+      return NextResponse.json(
+        {
+          url: blob.url,
+          mime: detected.mime,
+          size: file.size,
+        },
+        { status: 201 }
+      );
+    }
+
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
     await mkdir(uploadsDir, { recursive: true });
     await writeFile(path.join(uploadsDir, filename), buffer);
