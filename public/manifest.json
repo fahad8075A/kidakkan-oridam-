@@ -1,0 +1,18 @@
+{
+  "name": "KIDAKKAN ORIDAM — Room Sharing in Kerala",
+  "short_name": "KIDAKKAN ORIDAM",
+  "description": "Spare bedrooms in lived-in homes across Kerala, and roommates who fit how you live.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#E53945",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
